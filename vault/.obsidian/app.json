@@ -1,0 +1,27 @@
+{
+  "promptDelete": false,
+  "attachmentFolderPath": "Files",
+  "defaultViewMode": "preview",
+  "vimMode": false,
+  "showLineNumber": false,
+  "strictLineBreaks": false,
+  "newFileLocation": "folder",
+  "tabSize": 4,
+  "alwaysUpdateLinks": true,
+  "newFileFolderPath": "000 Zettelkasten",
+  "newLinkFormat": "relative",
+  "pdfExportSettings": {
+    "pageSize": "A4",
+    "landscape": false,
+    "margin": "0",
+    "downscalePercent": 100
+  },
+  "legacyEditor": false,
+  "livePreview": true,
+  "rightToLeft": false,
+  "spellcheck": true,
+  "spellcheckLanguages": null,
+  "useTab": true,
+  "showUnsupportedFiles": false,
+  "autoConvertHtml": true
+}

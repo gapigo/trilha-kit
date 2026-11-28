@@ -1,0 +1,12 @@
+# dados e segredos nunca vão para o git
+.env
+.env.*
+*.db
+*.jsonl
+*.apkg
+*.anki2
+__pycache__/
+app/web/vendor/
+vault/.obsidian/workspace*.json
+vault/.obsidian/plugins/*/main.js
+vault/.obsidian/plugins/*/styles.css

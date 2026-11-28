@@ -1,0 +1,57 @@
+{
+  "versao": 1,
+  "descricao": "Contrato humano × IA do vault. Fonte única de verdade: setup.py, hook.py e guard.py leem daqui.",
+  "zona_ia": "900 IA",
+  "protegidos": [
+    "900 IA/_setup"
+  ],
+  "liberados": [
+    "100 Ensino/Cadernos"
+  ],
+  "arquivos_ia_na_raiz": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md"
+  ],
+  "marcas": {
+    "autor": "ia",
+    "cssclass": "ia"
+  },
+  "sinais_de_ia": [
+    "autor: ia",
+    "copilot-conversation"
+  ],
+  "obsidian": {
+    "snippet": "contrato-ia",
+    "plugins": [
+      "copilot"
+    ],
+    "copilot": {
+      "copilotFolder": "900 IA/Copilot",
+      "copilotRootHistory": [
+        "900 IA/Copilot"
+      ],
+      "defaultSaveFolder": "900 IA/Conversas",
+      "customPromptsFolder": "900 IA/Prompts/Comandos",
+      "userSystemPromptsFolder": "900 IA/Prompts/Sistema",
+      "defaultSystemPromptTitle": "Tutor",
+      "projectsFolder": "900 IA/Copilot/projects",
+      "memoryFolderName": "900 IA/Copilot/memory",
+      "qaExclusions": "900 IA",
+      "autonomousAgentEnabledToolIds": [
+        "localSearch",
+        "readNote"
+      ],
+      "enableSavedMemory": false,
+      "autoAcceptEdits": false,
+      "enableInlineCitations": true
+    }
+  },
+  "guarda": {
+    "intervalo_minutos": 10,
+    "pastas_vigiadas": [
+      "900 IA/Conversas",
+      "900 IA/Materiais"
+    ]
+  }
+}

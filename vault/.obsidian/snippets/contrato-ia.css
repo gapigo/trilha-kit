@@ -1,0 +1,75 @@
+/* Contrato humano × IA
+ * Tudo que a IA gera mora em "900 IA/" e leva `cssclasses: [ia]` no frontmatter.
+ * Este snippet deixa isso impossível de confundir com o que você escreveu.
+ */
+
+body {
+  --ia-cor: #a78bfa;
+  --ia-fundo: rgba(167, 139, 250, 0.07);
+}
+
+/* ---------- Explorador de arquivos: a pasta 900 IA e tudo dentro dela */
+.nav-folder-title[data-path="900 IA"],
+.nav-folder-title[data-path^="900 IA/"],
+.nav-file-title[data-path^="900 IA/"] {
+  color: var(--ia-cor);
+  font-style: italic;
+}
+.nav-folder-title[data-path="900 IA"] .nav-folder-title-content::before {
+  content: "🤖 ";
+  font-style: normal;
+}
+.nav-file-title[data-path^="900 IA/"] .nav-file-title-content::before {
+  content: "🤖 ";
+  font-style: normal;
+  font-size: 0.85em;
+}
+
+/* ---------- Notas geradas por IA (cssclasses: ia) */
+.markdown-preview-view.ia,
+.markdown-source-view.mod-cm6.ia .cm-scroller {
+  background: var(--ia-fundo);
+  border-left: 4px solid var(--ia-cor);
+}
+.ia .inline-title {
+  color: var(--ia-cor);
+}
+.ia .inline-title::before {
+  content: "🤖 GERADO POR IA — não é conhecimento seu até você reescrever com suas palavras";
+  display: block;
+  font-size: 0.42em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--background-primary);
+  background: var(--ia-cor);
+  border-radius: 6px;
+  padding: 4px 10px;
+  margin-bottom: 10px;
+  width: fit-content;
+}
+
+/* Links para notas da IA ficam marcados dentro das SUAS notas também */
+a.internal-link[href^="900 IA/"],
+a.internal-link[data-href^="900 IA/"],
+.cm-hmd-internal-link .cm-underline[data-href^="900 IA/"] {
+  color: var(--ia-cor);
+  text-decoration-style: dashed;
+}
+a.internal-link[href^="900 IA/"]::before,
+a.internal-link[data-href^="900 IA/"]::before {
+  content: "🤖";
+  font-size: 0.8em;
+  margin-right: 2px;
+}
+
+/* Instruções para agentes na raiz do vault também são da IA */
+.nav-file-title[data-path="AGENTS.md"],
+.nav-file-title[data-path="CLAUDE.md"] {
+  color: var(--ia-cor);
+  font-style: italic;
+}
+.nav-file-title[data-path="AGENTS.md"] .nav-file-title-content::before,
+.nav-file-title[data-path="CLAUDE.md"] .nav-file-title-content::before {
+  content: "🤖 ";
+  font-style: normal;
+}

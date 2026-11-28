@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trilha</title>
+<style>
+:root{--bg:#0f1117;--panel:#171a23;--card:#1d2130;--line:#2c3245;--txt:#e6e8ef;--mut:#8a91a6;
+ --cur:#2ea043;--avail:#d29922;--lock:#3a4052;--done:#8957e5;--accent:#58a6ff;--warn:#f0883e}
+@media (prefers-color-scheme:light){:root{--bg:#f6f7fb;--panel:#fff;--card:#fff;--line:#d9dce6;--txt:#1b1f2a;--mut:#5d6478;--lock:#c9cdd9}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+h1{font-size:18px;margin:0} .back{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:5px 10px}
+.chip{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--panel);border:1px solid var(--line);font-size:12px;color:var(--mut)}
+.abertas{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px;color:var(--mut)}
+.abertas .chip b{color:var(--txt);font-weight:600}
+.hoje{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hoje b{color:var(--accent);cursor:pointer}
+.legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--mut);font-size:12px;padding:8px 20px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+main{position:relative;overflow:auto;padding:20px}
+/* home */
+.home{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;max-width:1200px}
+.proj{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.proj.click{cursor:pointer;transition:transform .12s,box-shadow .12s} .proj.click:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.proj h2{margin:0;font-size:18px} .proj .s{color:var(--mut);font-size:13px}
+.big{font-size:28px;font-weight:700} .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:6px 12px;font-weight:600}
+.btn.sec{background:var(--panel);color:var(--txt);border:1px solid var(--line);font-weight:500}
+.btn.go{background:var(--cur)}
+/* board */
+#board{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:280px;gap:90px;width:max-content}
+#arrows{position:absolute;inset:0;pointer-events:none;overflow:visible}
+.mod h2{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:0 0 10px}
+.mat{position:relative;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--lock);border-radius:12px;padding:12px 12px 10px;margin-bottom:16px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.mat:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.mat.cursando{border-left-color:var(--cur)} .mat.disponivel{border-left-color:var(--avail)} .mat.concluida{border-left-color:var(--done)}
+.mat.trancada{opacity:.62} .mat.sel{outline:2px solid var(--accent)}
+.mat .t{font-weight:650;font-size:15px;margin-bottom:2px} .mat .s,.s{color:var(--mut);font-size:12px}
+.bar{height:6px;background:var(--panel);border-radius:99px;margin:8px 0 6px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cur),var(--accent))}
+.meta{display:flex;justify-content:space-between;font-size:12px;color:var(--mut)}
+.today{position:absolute;top:-9px;right:10px;background:var(--accent);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px}
+aside{position:fixed;top:0;right:0;width:min(560px,100vw);height:100vh;background:var(--panel);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .18s ease-out;z-index:10;display:flex;flex-direction:column}
+aside.open{transform:none} aside .hd{padding:16px 18px;border-bottom:1px solid var(--line)} aside .hd h3{margin:0 0 6px;font-size:18px}
+aside .bd{overflow:auto;padding:8px 18px 30px}
+.x{float:right;background:none;border:0;color:var(--mut);font-size:22px}
+.item{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:start;padding:10px 0;border-bottom:1px solid var(--line)}
+.item input{margin-top:3px;width:16px;height:16px;cursor:pointer}
+.item .id{font-weight:700;color:var(--accent);margin-right:6px} .item.chefao .id{color:var(--warn)} .item.feito .tt{color:var(--mut)}
+.badges{display:flex;gap:2px;font-size:13px;white-space:nowrap} .badges span{opacity:.18;filter:grayscale(1)} .badges span.on{opacity:1;filter:none}
+.ev{grid-column:2/4;font-size:12px;color:var(--mut)} .ev a{color:var(--accent);text-decoration:none;cursor:pointer}
+.score{font-size:11px;color:var(--mut);text-align:right}
+.play{background:var(--cur);color:#fff;border:0;border-radius:6px;padding:2px 8px;font-size:12px;margin-top:4px}
+a.link{color:var(--accent);text-decoration:none;cursor:pointer}
+/* modal estudar */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:20;align-items:center;justify-content:center;padding:16px}
+.veil.on{display:flex}
+.modal{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:min(640px,100%);max-height:90vh;overflow:auto;padding:18px 20px}
+.modal h3{margin:0 0 4px;font-size:18px} .sec{border-top:1px solid var(--line);padding:12px 0} .sec h4{margin:0 0 8px;font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.05em}
+.sec .row{margin-bottom:6px}
+.pick{display:grid;grid-template-columns:22px 1fr;gap:4px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.pick input[type=checkbox]{width:16px;height:16px;margin-top:3px;cursor:pointer}
+.pick .tt{font-weight:600} .pick .why{color:var(--mut);font-size:12px} .pick .ctl{grid-column:2;margin-top:4px}
+.pick.off .tt,.pick.off .ctl{opacity:.45}
+select{font:inherit;width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--mut)}
+.foot{display:flex;gap:8px;align-items:center;justify-content:flex-end;border-top:1px solid var(--line);padding:14px 0 18px;margin:4px 0 -18px;position:sticky;bottom:-18px;background:var(--panel);z-index:2}
+.foot .btn{padding:9px 16px;font-size:15px}
+.mini{background:none;border:0;color:var(--accent);padding:0;font-size:12px;text-decoration:underline} code{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:10px;opacity:0;transition:opacity .2s;z-index:30;max-width:90vw}
+.toast.on{opacity:1}
+@media (max-width:700px){#board{grid-auto-columns:240px;gap:50px}}
+/* tutor */
+.crono{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.crono .btn{padding:2px 10px;font-size:12px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:15;background:var(--accent);color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.tutor{position:fixed;right:18px;bottom:18px;z-index:16;width:min(440px,calc(100vw - 36px));height:min(660px,calc(100vh - 36px));background:var(--panel);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;box-shadow:0 12px 36px rgba(0,0,0,.4)}
+.tutor[hidden]{display:none}
+.thd{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)} .thd .x{margin-left:auto;float:none}
+.tmsgs{flex:1;overflow:auto;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:8px 11px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.msg.user{align-self:flex-end;background:var(--accent);color:#fff;border-color:transparent}
+.msg .btn{margin:6px 6px 0 0}
+.tquick{display:flex;gap:6px;flex-wrap:wrap;padding:6px 14px}
+.tquick button{background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:99px;padding:3px 10px;font-size:12px}
+.tform{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line)}
+.tform textarea{flex:1;resize:none;font:inherit;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:6px 8px}
+.rt{height:220px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;user-select:none;cursor:pointer;margin:10px 0}
+.rt.on{background:var(--cur);color:#fff}
+.aqin{font-size:26px;width:100%;margin-top:10px;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:8px}
+</style>
+</head>
+<body>
+<header>
+  <button class="back" id="back" hidden>← Projetos</button>
+  <h1 id="titulo">🎓 Meus projetos de aprendizado</h1>
+  <div class="hoje" id="hoje" hidden></div>
+  <div class="crono" id="crono"></div>
+  <div class="abertas" id="abertas"></div>
+</header>
+<div class="legend" id="legend" hidden>
+  <span><i class="dot" style="background:var(--cur)"></i>cursando</span><span><i class="dot" style="background:var(--avail)"></i>liberada</span>
+  <span><i class="dot" style="background:var(--lock)"></i>trancada</span><span><i class="dot" style="background:var(--done)"></i>concluída</span>
+  <span>Provas: ✅ fiz · 📝 nota · ✏️ desenho · 💻 código · 🃏 cards · 🧠 fixado · ▶ estudar monta a sessão numa área de trabalho vazia</span>
+</div>
+<main id="main"></main>
+<aside id="side"><div class="hd"><button class="x" id="close" aria-label="Fechar">×</button><h3 id="sTitle"></h3><div id="sSub"></div></div><div class="bd" id="sBody"></div></aside>
+<div class="veil" id="veil"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+<button class="fab" id="tutorBtn">💬 Tutor</button>
+<section class="tutor" id="tutor" hidden>
+  <div class="thd"><b>💬 Tutor</b><span class="s" id="tInfo"></span><button class="x" id="tClose" aria-label="Fechar">×</button></div>
+  <div class="tmsgs" id="tMsgs"></div>
+  <div class="tquick" id="tQuick"></div>
+  <form class="tform" id="tForm"><textarea id="tIn" rows="2" placeholder="Pergunte ou sugira (Enter envia, Shift+Enter quebra linha)"></textarea><button class="btn">Enviar</button></form>
+</section>
+<div class="veil" id="aqVeil"><div class="modal" id="aq"></div></div>
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const btn = (text, cls, fn) => { const b = el("button", "btn " + (cls || ""), text); b.onclick = fn; return b; };
+const PESO = {pesada:"🔴 pesada", media:"🟡 média", leve:"🟢 leve"};
+const STATUS = {cursando:"cursando agora", disponivel:"liberada", trancada:"trancada", concluida:"concluída"};
+const BADGES = [["feito","✅","fiz (marcado)"],["nota","📝","escrevi nota com o drop"],["desenho","✏️","nota tem desenho"],["codigo","💻","tem código com o prefixo do drop"],["cards","🃏","tem cards no Anki"],["fixado","🧠","revisando há pouco ou card maduro"]];
+let STATE = [], PERFIL = null, selCode = null;
+
+const api = async (url, body) => { const r = await fetch(url, body ? {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)} : {cache:"no-store"}); return r.json(); };
+const acao = async (body, quiet) => { const j = await api("/api/acao", body); if (!quiet) toast(j.msg); return j; };
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("on"), Math.max(2600, msg.length * 70)); }
+const rota = () => { const m = location.hash.match(/^#\/t\/([^/]+)/); return m ? decodeURIComponent(m[1]) : null; };
+const trilhaAtual = () => STATE.find(t => t.id === rota());
+
+async function load() {
+  [STATE, PERFIL] = await Promise.all([api("/api/state"), api("/api/perfil")]);
+  render(); abertas();
+}
+async function abertas() {
+  const box = $("#abertas"); const js = await api("/api/abertas").catch(() => []);
+  box.replaceChildren(el("span", null, js.length ? "Aberto agora:" : ""));
+  js.forEach(j => { const c = el("span", "chip"); c.append(el("b", null, j.app), document.createTextNode(" " + j.detalhe.slice(0, 32))); c.title = j.titulo; box.append(c); });
+}
+
+function render() {
+  const t = trilhaAtual();
+  $("#side").classList.remove("open");
+  $("#back").hidden = !t; $("#legend").hidden = !t; $("#hoje").hidden = !t;
+  if (!t) return renderHome();
+  $("#titulo").textContent = "🎓 " + t.nome; document.title = "Trilha · " + t.nome;
+  renderHoje(t); renderBoard(t);
+}
+
+function renderHome() {
+  $("#titulo").textContent = "🎓 Meus projetos de aprendizado"; document.title = "Trilha";
+  const main = $("#main"), g = el("div", "home"); main.replaceChildren(g);
+  const eu = el("div", "proj click"); eu.append(el("h2", null, "🪪 Eu"), el("div", "s", "Quem eu sou, como aprendo, o que já sei, o que tenho. É o que todos os agentes leem antes de me ensinar."));
+  if (PERFIL && PERFIL.caminho) eu.onclick = () => acao({tipo:"abrir_nota", caminho: PERFIL.caminho});
+  eu.append(el("div", "s", "Clique para abrir no Obsidian"));
+  g.append(eu);
+  STATE.forEach(t => {
+    const r = t.resumo, c = el("div", "proj click");
+    c.onclick = e => { if (e.target.closest("button")) return; location.hash = "#/t/" + encodeURIComponent(t.id); };
+    c.append(el("h2", null, "🎓 " + t.nome), el("div", "s", t.meta));
+    const row = el("div", "row"); row.append(el("span", "big", r.itens ? Math.round(100 * r.feitos / r.itens) + "%" : "—"),
+      el("span", "s", r.feitos + "/" + r.itens + " itens · " + r.concluidas + "/" + r.materias + " matérias" + (r.prova_media != null ? " · prova " + r.prova_media + "%" : "")));
+    const bar = el("div", "bar"), f = el("i"); f.style.width = (r.itens ? 100 * r.feitos / r.itens : 0) + "%"; bar.append(f);
+    c.append(row, bar, el("div", "s", "Cursando: " + (r.cursando.join(" · ") || "—")));
+    const hoje = t.hoje.materias[0];
+    if (hoje && hoje.proximo) {
+      const h = el("div", "row"); h.append(el("span", "s", "Hoje: " + hoje.nome + " → " + hoje.proximo.id));
+      h.append(btn("▶ Estudar", "go", () => estudar(t.id, hoje.proximo.id))); c.append(h);
+    } else c.append(el("div", "s", t.hoje.peso === "livre" ? "Hoje: 🎲 drop livre ou descanso" : "Hoje: nada no rodízio"));
+    g.append(c);
+  });
+  const nova = el("div", "proj"); nova.append(el("h2", null, "＋ Nova trilha"),
+    el("div", "s", "Peça a qualquer agente (Claude Code, Copilot, Hermes). O botão copia um pedido pronto; complete o assunto e o conteúdo."));
+  nova.append(btn("📋 Copiar pedido", "sec", () => acao({tipo:"copiar", texto:"Use a skill aprender para criar uma trilha nova sobre ____ a partir de ____ (curso/livro/playlist/link). Minha meta: ____. Tenho ~__ min por dia."})));
+  g.append(nova);
+}
+
+function renderHoje(t) {
+  const h = $("#hoje"); h.replaceChildren(el("span", null, "Hoje (" + t.hoje.dia + "):"));
+  if (!t.hoje.materias.length) h.append(el("span", "chip", t.hoje.peso === "livre" ? "🎲 drop livre ou descanso" : "nada no rodízio"));
+  t.hoje.materias.forEach(m => { const b = el("b", null, m.nome); b.onclick = () => openSide(m.codigo); h.append(b);
+    if (m.proximo) h.append(el("span", "chip", m.proximo.id + " — " + m.proximo.titulo.slice(0, 50)), btn("▶ Estudar", "go", () => estudar(t.id, m.proximo.id))); });
+}
+
+function renderBoard(t) {
+  const main = $("#main"), board = el("div"); board.id = "board";
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg"); svg.id = "arrows"; board.append(svg);
+  t.modulos.forEach(mod => {
+    const col = el("section", "mod"); col.append(el("h2", null, mod.nome));
+    mod.materias.forEach(m => {
+      const c = el("div", "mat " + m.status + (m.codigo === selCode ? " sel" : "")); c.id = "m-" + m.codigo; c.tabIndex = 0;
+      c.title = m.status === "trancada" ? "Precisa de: " + m.requer.join(", ") : STATUS[m.status];
+      if (t.hoje.materias.some(x => x.codigo === m.codigo)) c.append(el("span", "today", "HOJE"));
+      c.append(el("div", "t", m.emoji + " " + m.nome), el("div", "s", (PESO[m.peso] || m.peso) + " · " + m.fonte));
+      const bar = el("div", "bar"), fill = el("i"); fill.style.width = (m.total ? 100 * m.feitos / m.total : 0) + "%"; bar.append(fill);
+      const meta = el("div", "meta"); meta.append(el("span", null, m.feitos + "/" + m.total + " itens"), el("span", null, m.prova_media == null ? STATUS[m.status] : "prova " + m.prova_media + "%"));
+      c.append(bar, meta); c.onclick = () => openSide(m.codigo); c.onkeydown = e => { if (e.key === "Enter") openSide(m.codigo); };
+      col.append(c);
+    });
+    board.append(col);
+  });
+  main.replaceChildren(board); requestAnimationFrame(drawArrows);
+}
+
+function drawArrows() {
+  const t = trilhaAtual(), svg = $("#arrows"), bd = $("#board"); if (!t || !svg || !bd) return;
+  const box = bd.getBoundingClientRect(), ns = "http://www.w3.org/2000/svg";
+  svg.setAttribute("width", box.width); svg.setAttribute("height", box.height); svg.replaceChildren();
+  const defs = document.createElementNS(ns, "defs"), mk = document.createElementNS(ns, "marker");
+  Object.entries({id:"ah", markerWidth:8, markerHeight:8, refX:7, refY:4, orient:"auto"}).forEach(([k, v]) => mk.setAttribute(k, v));
+  const tip = document.createElementNS(ns, "path"); tip.setAttribute("d", "M0,0 L8,4 L0,8 z"); tip.setAttribute("fill", "var(--mut)"); mk.append(tip); defs.append(mk); svg.append(defs);
+  t.modulos.flatMap(m => m.materias).forEach(m => m.requer.forEach(r => {
+    const a = document.getElementById("m-" + r), b = document.getElementById("m-" + m.codigo); if (!a || !b) return;
+    const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+    const x1 = ra.right - box.left, y1 = ra.top + ra.height / 2 - box.top, x2 = rb.left - box.left - 4, y2 = rb.top + rb.height / 2 - box.top;
+    const p = document.createElementNS(ns, "path"), dx = Math.max(30, (x2 - x1) / 2), hot = selCode && (selCode === r || selCode === m.codigo);
+    p.setAttribute("d", `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`);
+    p.setAttribute("stroke", hot ? "var(--accent)" : "var(--line)"); p.setAttribute("stroke-width", hot ? "2.5" : "1.5");
+    p.setAttribute("fill", "none"); p.setAttribute("marker-end", "url(#ah)"); svg.append(p);
+  }));
+}
+
+function openSide(code) {
+  const t = trilhaAtual(), all = t.modulos.flatMap(x => x.materias), m = all.find(x => x.codigo === code); if (!m) return;
+  selCode = code; document.querySelectorAll(".mat").forEach(n => n.classList.toggle("sel", n.id === "m-" + code)); drawArrows();
+  $("#sTitle").textContent = m.emoji + " " + m.nome;
+  const sub = $("#sSub"); sub.replaceChildren(el("span", "chip", STATUS[m.status]), document.createTextNode(" "), el("span", "chip", PESO[m.peso] || m.peso), document.createTextNode(" "), el("span", "chip", m.codigo));
+  if (m.requer.length) sub.append(el("div", "s", "Precisa antes: " + m.requer.map(r => (all.find(x => x.codigo === r) || {nome: r}).nome).join(" · ")));
+  const links = el("div", "row"); links.style.marginTop = "8px";
+  if (m.nota) links.append(btn("📖 Abrir matéria no Obsidian", "sec", () => acao({tipo:"abrir_nota", caminho: m.nota})));
+  m.fontes_links.slice(0, 4).forEach(f => links.append(btn("📺 " + f.titulo.slice(0, 34), "sec", () => acao({tipo:"url", url: f.url}))));
+  sub.append(links);
+  const body = $("#sBody"); body.replaceChildren();
+  if (!m.itens.length) body.append(el("p", "s", "Sem itens ainda. Peça a um agente para criar os drops desta matéria (skill aprender)."));
+  m.itens.forEach(i => {
+    const row = el("div", "item " + i.tipo + (i.feito ? " feito" : ""));
+    const cb = el("input"); cb.type = "checkbox"; cb.checked = i.feito; cb.title = "Marcar como feito"; cb.onchange = () => tick(t.id, i.id, cb.checked);
+    const txt = el("div"); txt.append(el("span", "id", i.tipo === "livre" ? "🎲" : i.id), el("span", "tt", i.titulo));
+    const right = el("div"), bd = el("div", "badges");
+    BADGES.forEach(([k, e, tt]) => { const s = el("span", i.prova[k] ? "on" : "", e); s.title = tt + (k === "cards" && i.prova.cards ? " (" + i.prova.cards + ")" : ""); bd.append(s); });
+    const play = el("button", "play", "▶ estudar"); play.onclick = () => estudar(t.id, i.id);
+    right.append(bd, el("div", "score", "prova " + i.prova.score + "%"), play);
+    row.append(cb, txt, right);
+    const ev = el("div", "ev"); let any = false;
+    i.prova.notas.forEach(n => { const a = el("a", null, "📝 " + n.caminho.split("/").pop().replace(/\.md$/, "")); a.onclick = () => acao({tipo:"abrir_nota", caminho:n.caminho}); ev.append(a, document.createTextNode("  ")); any = true; });
+    i.prova.arquivos.forEach(f => { ev.append(el("span", null, "💻 " + f.split("/").pop() + "  ")); any = true; });
+    if (i.prova.cards_sem_sync) { ev.append(el("span", null, "⏳ " + i.prova.cards_sem_sync + " card(s) ainda fora do Anki  ")); any = true; }
+    if (i.prova.ultima_revisao) { ev.append(el("span", null, "🔁 revisado " + i.prova.ultima_revisao.replace("T", " "))); any = true; }
+    if (any) row.append(ev);
+    body.append(row);
+  });
+  $("#side").classList.add("open");
+}
+
+async function estudar(trilha, id) {
+  const p = await api("/api/estudar?trilha=" + encodeURIComponent(trilha) + "&id=" + encodeURIComponent(id));
+  const md = $("#modal"); md.replaceChildren();
+  if (p.erro) { md.append(el("p", null, p.erro)); $("#veil").classList.add("on"); return; }
+  const nome = c => c.split("/").pop().replace(/\.md$/, "");
+  const x = el("button", "x", "×"); x.onclick = fechar;
+  md.append(x, el("h3", null, "▶ " + p.item.id + " — " + p.materia.nome), el("div", "s", p.item.titulo));
+  const ws = p.workspace_livre;
+  const intro = el("p", "s", "Você é o aluno, o Claude é o professor. Clique em Começar: " + (ws ? "tudo abre junto na área de trabalho " + ws + " e a aula começa no Copilot." : "tudo abre e a aula começa no Copilot."));
+  md.append(intro);
+
+  // cada linha: checkbox + título + para que serve + controle
+  const linha = (icone, titulo, why, ctl) => {
+    const r = el("label", "pick"), cb = el("input"); cb.type = "checkbox"; cb.checked = true;
+    const corpo = el("div"); corpo.append(el("div", "tt", icone + " " + titulo), el("div", "why", why));
+    r.append(cb, corpo); if (ctl) { const c = el("div", "ctl"); c.append(ctl); r.append(c); }
+    cb.onchange = () => r.classList.toggle("off", !cb.checked); md.append(r); return cb;
+  };
+
+  // 🧑‍🏫 professor (primeiro: é ele quem conduz)
+  const pr = el("div", "prompt");
+  const nomePag = () => {
+    if (!cbPag || !cbPag.checked) return null;
+    const [tipo, cam] = selPag.value.split("|");
+    return tipo === "nova" ? nome(p.pagina_nova) : nome(cam);
+  };
+  const prompt = () => { const n = nomePag(), z = (selZ && selZ.value) ? nome(selZ.value) : null;
+    let extra = (n ? " Meu caderno desta aula: [[" + n + "]]." : "") + (z ? " No fim vou fixar no Zettelkasten em [[" + z + "]]." : "");
+    return extra ? p.prompt_copilot.replace(" Conduza você", extra + " Conduza você") : p.prompt_copilot; };
+  const atualizaPr = () => { pr.textContent = prompt(); };
+  const cbP = linha("🧑‍🏫", "Aula com o professor (Claude)",
+    "Um Claude já está preparando a aula (perguntas, desafio, hacks, desenho e cards) na nota " + nome(p.aula) + ". Ao começar, o Obsidian vem para a área da aula (1ª coluna, expandido) com a nota aberta, e o professor já começa a falar no Copilot com a mensagem abaixo. Você só responde.", pr);
+  acao({tipo:"preparar", trilha:p.trilha, id:p.item.id}, true);
+  let cbPag = null, selZ = null;
+
+  // 📝 página
+  const selPag = el("select");
+  const opt = (v, t) => { const o = el("option", null, t); o.value = v; selPag.append(o); };
+  if (p.pagina) opt("abrir|" + p.pagina, "Abrir: " + nome(p.pagina));
+  else opt("nova|", "Caderno novo: " + nome(p.pagina_nova));
+  const pagWrap = el("div"); pagWrap.append(selPag);
+  selPag.onchange = () => atualizaPr();
+  cbPag = linha("📝", "Caderno da aula (rascunho)",
+    "Onde você anota durante a aula, em " + p.pagina_nova.split("/").slice(0, -1).join("/") + ". O professor diz o que vale anotar e lê o que você escreveu.", pagWrap);
+
+  // 🗃️ Zettelkasten: só no fim, nota permanente escrita por ele (não abre agora)
+  selZ = el("select");
+  { const o = el("option", null, "Decidir no fim com o professor (nota nova ou antiga)"); o.value = ""; selZ.append(o); }
+  p.zettel.forEach(z => { const o = el("option", null, (z.ja_tem_drop ? "Já fixei em: " : "Enriquecer: ") + nome(z.caminho)); o.value = z.caminho; selZ.append(o); });
+  if (p.zettel.length && p.zettel[0].forte) selZ.selectedIndex = 1;
+  const zWrap = el("div"); zWrap.append(selZ);
+  const dz = el("div", "why"); zWrap.append(dz);
+  dz.append(document.createTextNode('Na nota do Zettelkasten, ponha drops: ["' + p.item.id + '"]. '));
+  { const c = el("button", "mini", "copiar"); c.onclick = e => { e.preventDefault(); acao({tipo:"copiar", texto:'drops: ["' + p.item.id + '"]'}); }; dz.append(c); }
+  selZ.onchange = () => atualizaPr();
+  linha("🗃️", "No fim: fixar no Zettelkasten", "Sua wikipédia pessoal: só a ideia permanente, curta e com as suas palavras. Você escreve no fim da aula; não abre agora.", zWrap);
+  cbPag.addEventListener("change", atualizaPr); atualizaPr();
+
+  // 💻 notebook
+  const cbNb = linha("💻", p.notebook.existe ? "Notebook (já existe)" : "Notebook novo",
+    "Onde você tenta, copia digitando e hackeia. Abre no VS Code: " + p.notebook.caminho.split("/").pop(), null);
+
+  // 📺 fonte
+  const selF = el("select");
+  p.fontes.forEach(f => { const o = el("option", null, f.titulo); o.value = f.url; selF.append(o); });
+  { const o = el("option", null, "🔎 Buscar este assunto no YouTube"); o.value = p.busca_youtube; selF.append(o); }
+  const cbF = linha("📺", "Fonte", "O material para ver depois de tentar sozinho. Abre numa janela nova do navegador.", selF);
+
+  const foot = el("div", "foot");
+  foot.append(btn("Cancelar", "sec", fechar), btn(ws ? "▶ Começar na área " + ws : "▶ Começar", "go", async () => {
+    const [tipo, caminho] = selPag.value.split("|");
+    const j = await acao({tipo:"sessao", trilha:p.trilha, id:p.item.id,
+      pagina: cbPag.checked ? {tipo, caminho} : null, zettel: selZ.value || null, notebook: cbNb.checked,
+      fonte: cbF.checked ? selF.value : null, aula: cbP.checked}, true);
+    toast(j.msg); fechar(); setTimeout(abertas, 1500);
+  }));
+  md.append(foot);
+  $("#veil").classList.add("on");
+}
+
+function fechar() { $("#veil").classList.remove("on"); load(); }
+
+async function tick(trilha, id, feito) { const j = await api("/api/tick", {trilha, id, feito}); toast(j.msg || "erro ao salvar"); const s = selCode; STATE = await api("/api/state"); render(); if (s) openSide(s); }
+
+$("#back").onclick = () => { location.hash = "#/"; };
+$("#close").onclick = () => { $("#side").classList.remove("open"); selCode = null; document.querySelectorAll(".mat").forEach(n => n.classList.remove("sel")); drawArrows(); };
+$("#veil").onclick = e => { if (e.target.id === "veil") fechar(); };
+addEventListener("hashchange", () => { selCode = null; render(); });
+addEventListener("resize", () => requestAnimationFrame(drawArrows));
+addEventListener("keydown", e => { if (e.key === "Escape") { if ($("#veil").classList.contains("on")) fechar(); else $("#close").click(); } });
+addEventListener("focus", () => { abertas(); });
+setInterval(() => { if (!document.hidden) abertas(); }, 8000);
+
+// ---------------------------------------------------------------- tutor
+let CHAT = JSON.parse(localStorage.getItem("tutorChat") || "[]"), tPerg = null, ESTADO = null, avisou25 = null;
+const trilhaId = () => (trilhaAtual() || STATE[0] || {}).id;
+const salvaChat = () => localStorage.setItem("tutorChat", JSON.stringify(CHAT.slice(-60)));
+function mdLeve(txt) {
+  const esc = txt.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  return esc.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
+}
+function bolha(m) {
+  const b = el("div", "msg " + m.role); b.innerHTML = mdLeve(m.content || "");
+  const acs = el("div");
+  (m.acoes || []).forEach(a => {
+    if (a.estudar) acs.append(btn("▶ Estudar " + a.estudar, "go", () => estudar(trilhaId(), String(a.estudar))));
+    if (a.aquecimento) acs.append(btn("⚡ Aquecimento 90 s", "sec", aquecimento));
+  });
+  if (acs.childElementCount) b.append(acs);
+  return b;
+}
+function renderChat() {
+  const box = $("#tMsgs"); box.replaceChildren(...CHAT.map(bolha));
+  if (!CHAT.length) box.append(el("div", "s", "Pergunte “o que estudo hoje?”, peça “me teste”, ou sugira (ex.: “não sei se quero NumPy hoje”). O tutor vê o rodízio, suas sessões, seus testes e o aquecimento."));
+  box.scrollTop = box.scrollHeight;
+}
+async function enviar(texto) {
+  texto = (texto || "").trim(); if (!texto) return;
+  const m = {role:"user", content:texto};
+  if (tPerg) { const s = (Date.now() - tPerg) / 1000; if (s < 1800) m.t_resposta = s; }
+  CHAT.push(m); salvaChat(); renderChat();
+  const wait = el("div", "msg assistant", "pensando…"); $("#tMsgs").append(wait); $("#tMsgs").scrollTop = 1e9;
+  const j = await api("/api/tutor/chat", {trilha: trilhaId(), mensagens: CHAT.map(({role, content, t_resposta}) => ({role, content, t_resposta}))})
+    .catch(() => ({texto: "(o servidor não respondeu)"}));
+  if (!j.texto) j.texto = "⚠️ O servidor do trilha está numa versão antiga, sem o tutor. Reinicie: pkill -f 'trilha.py serve'; trilha";
+  CHAT.push({role:"assistant", content: j.texto || "", acoes: j.acoes || []}); tPerg = Date.now(); salvaChat(); renderChat();
+  if (j.registros) toast("🧪 " + j.registros + " resposta(s) registrada(s) no seu histórico");
+  estadoTutor();
+}
+function abrirTutor() { $("#tutor").hidden = false; $("#tutorBtn").hidden = true; renderChat(); $("#tIn").focus(); }
+$("#tutorBtn").onclick = abrirTutor;
+$("#tClose").onclick = () => { $("#tutor").hidden = true; $("#tutorBtn").hidden = false; };
+$("#tForm").onsubmit = e => { e.preventDefault(); const v = $("#tIn").value; $("#tIn").value = ""; enviar(v); };
+$("#tIn").onkeydown = e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#tForm").requestSubmit(); } };
+[["🗓️ O que estudo hoje?", () => enviar("O que estudo hoje?")],
+ ["🧪 Me teste", () => enviar("Me teste no que já estudei.")],
+ ["⚡ Aquecimento", () => aquecimento()],
+ ["⏹ Terminei", () => terminei()],
+ ["🧹 Nova conversa", () => { CHAT = []; tPerg = null; salvaChat(); renderChat(); }]]
+  .forEach(([t, f]) => { const b = el("button", null, t); b.type = "button"; b.onclick = f; $("#tQuick").append(b); });
+
+async function estadoTutor() {
+  ESTADO = await api("/api/tutor/estado").catch(() => null); if (!ESTADO) return;
+  const c = $("#crono"); c.replaceChildren();
+  const sq = ESTADO.sequencia;
+  const chip = el("span", "chip", "🔥 " + sq.dias + (sq.dias === 1 ? " dia" : " dias") + (sq.hoje_feito ? "" : " · falta hoje"));
+  chip.title = "Dias seguidos estudando (1 dia de folga por semana não quebra)"; c.append(chip);
+  if (ESTADO.aquecimento_hoje) c.append(el("span", "chip", "⚡ " + ESTADO.aquecimento_hoje.estado));
+  const s = ESTADO.sessao;
+  if (s) {
+    c.append(el("span", "chip", "⏱️ " + s.item + " · " + s.min + " min"), btn("⏹ Terminei", "sec", terminei));
+    if (s.min >= 25 && avisou25 !== s.inicio) { avisou25 = s.inicio; toast("⏱️ 25 min no " + s.item + ": feche o drop (/Fechar drop no Copilot) ou faça uma pausa."); }
+  }
+  $("#tInfo").textContent = ESTADO.tem_chave ? "" : "sem chave do DeepSeek";
+}
+async function terminei() {
+  const j = await api("/api/tutor/sessao", {como: "terminei"});
+  toast(j.ok ? "⏹ sessão encerrada: " + j.fim.min + " min" : "nenhuma sessão aberta"); estadoTutor();
+}
+
+function aquecimento() {
+  const box = $("#aq"), v = $("#aqVeil"); v.classList.add("on");
+  const r = {sentimento: null, rts: [], falsos: 0, contas: 0, erros_contas: 0};
+  let vivo = true, keyH = null, timer = null;
+  const sair = () => { vivo = false; clearTimeout(timer); if (keyH) removeEventListener("keydown", keyH); v.classList.remove("on"); };
+  box.replaceChildren(el("h3", null, "⚡ Aquecimento (90 s)"),
+    el("p", "s", "Primeiro, sem pensar muito: como você se sente agora? Depois o app compara essa sensação com o que mediu — é assim que ele aprende a não depender só do seu autodiagnóstico."));
+  const row = el("div", "row"); ["😵", "😕", "😐", "🙂", "🤩"].forEach((e, k) => row.append(btn(e + " " + (k + 1), "sec", () => { r.sentimento = k + 1; reflexo(); })));
+  box.append(row, el("p"), btn("Cancelar", "sec", sair));
+
+  function reflexo() {
+    box.replaceChildren(el("h3", null, "1/2 · Reflexo (45 s)"), el("p", "s", "Quando o quadro ficar VERDE, clique nele ou aperte espaço, o mais rápido possível. Não antecipe."));
+    const q = el("div", "rt", "espere…"); box.append(q, btn("Cancelar", "sec", sair));
+    const ate = Date.now() + 45000; let verde = 0;
+    const prox = () => { if (!vivo) return; q.className = "rt"; q.textContent = "espere…"; verde = 0;
+      if (Date.now() > ate) return contas();
+      timer = setTimeout(() => { q.className = "rt on"; q.textContent = "AGORA!"; verde = performance.now(); }, 1500 + Math.random() * 3000); };
+    const hit = () => { if (!vivo) return;
+      if (!verde) { r.falsos++; clearTimeout(timer); q.textContent = "cedo demais 🙃"; timer = setTimeout(prox, 700); return; }
+      r.rts.push(performance.now() - verde); prox(); };
+    q.onclick = hit; keyH = e => { if (e.code === "Space") { e.preventDefault(); hit(); } }; addEventListener("keydown", keyH); prox();
+  }
+  function contas() {
+    removeEventListener("keydown", keyH); keyH = null;
+    box.replaceChildren(el("h3", null, "2/2 · Contas (45 s)"), el("p", "s", "Digite o resultado: passa sozinho quando acertar. Enter pula a conta."));
+    const q = el("div", "big"), inp = el("input"), cnt = el("div", "s"); inp.className = "aqin"; inp.inputMode = "numeric"; box.append(q, inp, cnt);
+    let ans;
+    const nova = () => { const soma = Math.random() < .5, rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+      const a = soma ? rnd(2, 99) : rnd(2, 12), b = soma ? rnd(2, 99) : rnd(2, 12); ans = soma ? a + b : a * b;
+      q.textContent = a + (soma ? " + " : " × ") + b; inp.value = ""; cnt.textContent = "✅ " + r.contas; };
+    inp.oninput = () => { if (inp.value !== "" && +inp.value === ans) { r.contas++; nova(); } };
+    inp.onkeydown = e => { if (e.key === "Enter") { r.erros_contas++; nova(); } };
+    nova(); inp.focus(); timer = setTimeout(fim, 45000);
+  }
+  async function fim() {
+    if (!vivo) return;
+    const rts = r.rts.slice().sort((a, b) => a - b), med = rts.length ? rts[Math.floor(rts.length / 2)] : null;
+    const j = await api("/api/tutor/checkin", {rt_ms: med && Math.round(med), lapsos: rts.filter(x => x > 500).length,
+      falsos: r.falsos, contas: r.contas, erros_contas: r.erros_contas, sentimento: r.sentimento});
+    box.replaceChildren(el("h3", null, "⚡ Resultado"),
+      el("p", null, "Reflexo (mediana): " + (j.rt_ms || "—") + " ms · contas certas: " + j.contas + " · antecipou: " + j.falsos),
+      el("p", null, "Estado: " + j.estado + (j.z != null ? " (z " + j.z + ")" : "") + " — " + j.detalhe));
+    if (j.calibracao) box.append(el("p", "s", j.calibracao));
+    box.append(btn("Perguntar ao tutor o que fazer", "go", () => { sair(); abrirTutor(); enviar("Fiz o aquecimento agora. Com base nisso, o que estudo?"); }), document.createTextNode(" "), btn("Fechar", "sec", sair));
+    estadoTutor();
+  }
+}
+setInterval(() => { if (!document.hidden) estadoTutor(); }, 30000);
+estadoTutor();
+load();
+</script>
+</body>
+</html>

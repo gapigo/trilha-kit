@@ -1,0 +1,46 @@
+# Trilha: Faculdade de IA + Quant
+# Estrutura lida pelo comando `trilha` (motor em ~/Projects/trilha). Os itens (drops e chefões)
+# vivem nas notas de Fases/ como tarefas "- [ ] **ID** ...". Formato completo: skill `aprender`.
+id: ia
+nome: "Faculdade de IA + Quant"
+meta: "Conhecimento de engenheiro de pesquisa da Anthropic e estatística/modelagem de quant da Jane Street"
+matricula: [EST101, COMP101, QNT101]
+rodizio: {seg: pesada, ter: media, qua: pesada, qui: media, sex: pesada, sab: leve, dom: livre}
+links:
+  mapa: "900 IA/Materiais/Trilha IA/00 Mapa.md"
+  metodo: "900 IA/Materiais/Trilha IA/01 Método.md"
+  painel: "900 IA/Materiais/Trilha IA/02 Painel.md"
+  grade: "900 IA/Materiais/Trilha IA/03 Grade.md"
+modulos:
+  - nome: "Módulo 1 · Fundamentos"
+    materias:
+      - {codigo: EST101, nome: "Intuição de estatística e ML", emoji: "📊", peso: pesada, fonte: "StatQuest", nota: "Fases/F1 StatQuest", requer: []}
+      - {codigo: COMP101, nome: "Python para dados", emoji: "🐍", peso: media, fonte: "NumPy · pandas · gráficos", nota: "Fases/F0 Base", itens: ["0.0", "0.1", "0.2", "0.3"], requer: []}
+      - {codigo: MAT101, nome: "Álgebra linear e cálculo", emoji: "📐", peso: media, fonte: "3Blue1Brown", nota: "Fases/F0 Base", itens: ["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "chefao-F0"], requer: []}
+      - {codigo: QNT101, nome: "Probabilidade com puzzles", emoji: "🎲", peso: leve, fonte: "Jane Street · Mosteller", nota: "Fases/Q Trilha Quant", itens: ["Q.1", "Q.5", "livre:*"], requer: []}
+  - nome: "Módulo 2 · Ferramentas"
+    materias:
+      - {codigo: ML201, nome: "ML aplicado", emoji: "🛠️", peso: pesada, fonte: "Géron + projetos Kaggle", nota: "Fases/F2 Géron I + Atkin", requer: [COMP101, EST101]}
+      - {codigo: PRB201, nome: "Probabilidade formal", emoji: "🎯", peso: media, fonte: "Stat 110 (Harvard)", nota: "Fases/Q Trilha Quant", itens: ["Q.2", "Q.3", "Q.4", "Q.6", "Q.7"], requer: [MAT101, QNT101]}
+      - {codigo: MAT201, nome: "Cálculo multivariável e otimização", emoji: "⛰️", peso: leve, fonte: "Khan Academy · MML", nota: "Fases/M Cálculo multivariável e otimização", requer: [MAT101]}
+  - nome: "Módulo 3 · Teoria e redes"
+    materias:
+      - {codigo: ML301, nome: "Teoria de ML", emoji: "🧮", peso: pesada, fonte: "Stanford CS229", nota: "Fases/F3 CS229", itens: ["3.1*", "3.2*", "3.3*", "3.4*", "3.5*", "3.6", "livre:*", "chefao-3.*", "chefao-F3"], requer: [ML201, PRB201, MAT201]}
+      - {codigo: DL301, nome: "Deep learning com PyTorch", emoji: "🔥", peso: media, fonte: "Géron parte II", nota: "Fases/F4 Géron II", requer: [ML201, MAT201]}
+      - {codigo: EST301, nome: "Estatística aplicada", emoji: "📈", peso: leve, fonte: "ISLP", nota: "Fases/Q Trilha Quant", itens: ["Q.8", "Q.10"], requer: [PRB201, ML201]}
+  - nome: "Módulo 4 · Construir do zero"
+    materias:
+      - {codigo: DL401, nome: "Redes neurais do zero", emoji: "🧠", peso: pesada, fonte: "Karpathy · Zero to Hero", nota: "Fases/F5 Karpathy", requer: [DL301]}
+      - {codigo: RL401, nome: "Aprendizado por reforço", emoji: "🕹️", peso: media, fonte: "CS229 + ARENA", nota: "Fases/F3 CS229", itens: ["3.7"], requer: [ML301]}
+      - {codigo: QNT401, nome: "Entrevista quant", emoji: "💼", peso: leve, fonte: "Green Book · puzzles", nota: "Fases/Q Trilha Quant", itens: ["Q.9", "chefao-Q"], requer: [PRB201]}
+  - nome: "Módulo 5 · LLMs e escala"
+    materias:
+      - {codigo: LLM501, nome: "Transformers e LLMs", emoji: "🤖", peso: pesada, fonte: "Papers + seu GPT", nota: "Fases/F6 Transformers e LLMs", requer: [DL401]}
+      - {codigo: SYS501, nome: "Escala e sistemas", emoji: "⚡", peso: media, fonte: "GPUs · treino distribuído", nota: "Fases/F7 Escala e sistemas", requer: [DL401]}
+      - {codigo: QNT501, nome: "Séries temporais e processos estocásticos", emoji: "📉", peso: leve, fonte: "Forecasting (livro grátis)", nota: "Fases/Q2 Séries temporais e processos estocásticos", requer: [EST301, PRB201]}
+      - {codigo: ECO501, nome: "Econometria e causalidade", emoji: "🏦", peso: leve, fonte: "Econometrics with R · Facure (Python)", nota: "Fases/E Econometria e causalidade", requer: [EST301, PRB201]}
+  - nome: "Módulo 6 · Fronteira"
+    materias:
+      - {codigo: ALN601, nome: "Alinhamento e interpretabilidade", emoji: "🔬", peso: pesada, fonte: "Papers da Anthropic · ARENA", nota: "Fases/F8 Alinhamento e interpretabilidade", requer: [LLM501, RL401]}
+      - {codigo: PES601, nome: "Evals e pesquisa", emoji: "🧪", peso: media, fonte: "Inspect · reproduzir papers", nota: "Fases/F9 Evals e pesquisa", requer: [LLM501]}
+      - {codigo: TCC, nome: "Projeto final", emoji: "🎓", peso: pesada, fonte: "nanochat ou reproduzir um paper", nota: null, requer: [LLM501, SYS501]}

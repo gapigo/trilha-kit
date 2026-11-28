@@ -1,0 +1,14 @@
+{
+  "CodeMirror Options@@cm-theme-selection": "cm-theme-custom",
+  "CodeMirror Options@@cm-number@@light": "#FF002B",
+  "CodeMirror Options@@cm-type@@light": "#E70000",
+  "CodeMirror Options@@cm-builtin@@light": "#FF0000",
+  "CodeMirror Options@@cm-number@@dark": "#FF0000",
+  "CodeMirror Options@@cm-type@@dark": "#FF0000",
+  "CodeMirror Options@@cm-qualifier@@dark": "#FF0000",
+  "CodeMirror Options@@cm-builtin@@dark": "#FF0000",
+  "CodeMirror Options@@cm-meta@@dark": "#FF0000",
+  "CodeMirror Options@@cm-background-color@@light": "#151720",
+  "CodeMirror Options@@cm-background-color@@dark": "#191B22",
+  "CodeMirror Options@@cm-active-line-background-color@@dark": "#15161B"
+}

@@ -1,0 +1,58 @@
+{
+  "collapse-filter": false,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "tag:#note",
+      "color": {
+        "a": 1,
+        "rgb": 15122227
+      }
+    },
+    {
+      "query": "tag:#moc",
+      "color": {
+        "a": 1,
+        "rgb": 5414624
+      }
+    },
+    {
+      "query": "tag:#buffer",
+      "color": {
+        "a": 1,
+        "rgb": 10762709
+      }
+    },
+    {
+      "query": "tag:#faculdade",
+      "color": {
+        "a": 1,
+        "rgb": 5431378
+      }
+    },
+    {
+      "query": "tag:#referência",
+      "color": {
+        "a": 1,
+        "rgb": 14951717
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.54117647058824,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.311764705882353,
+  "repelStrength": 12.7380952380952,
+  "linkStrength": 1,
+  "linkDistance": 160,
+  "scale": 0.05037021597841514,
+  "close": true
+}

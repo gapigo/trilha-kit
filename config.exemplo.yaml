@@ -1,0 +1,16 @@
+# Config do app `trilha` desta máquina → copie para ~/.config/trilha/config.yaml (o instalador faz isso).
+vault: ~/Obsidian/Trilha            # pasta do vault do Obsidian
+vault_nome: Trilha                  # nome do vault como aparece no Obsidian (usado nos links obsidian://)
+zona_ia: 900 IA                     # a única pasta onde a IA e o app escrevem
+excluir_notas: [900 IA, Templates, .obsidian, .trash]
+codigo: [~/estudos-codigo]          # onde ficam os notebooks dos drops (o app cria)
+anki: ~/.local/share/Anki2/Usuário 1/collection.anki2   # macOS: ~/Library/Application Support/Anki2/... · Windows: %APPDATA%/Anki2/...
+porta: 7531
+aluno: ""                           # seu nome ou apelido (o professor e o tutor usam)
+pasta_caderno: 100 Ensino/Cadernos  # caderno da aula (rascunho)
+pasta_zettel: 000 Zettelkasten      # sua wikipédia pessoal (só nota permanente)
+foco_obsidian: true                 # ▶ Estudar fecha as outras abas do Obsidian
+# Tutor (chat do app) usa DeepSeek: ponha DEEPSEEK_API_KEY=... no arquivo abaixo (ou no ambiente)
+segredos: ~/.config/trilha/.env
+tutor_url: https://api.deepseek.com/chat/completions
+# xadrez: {site: lichess, usuario: seu_usuario}   # opcional: Elo como sinal de longo prazo

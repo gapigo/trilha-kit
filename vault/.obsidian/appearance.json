@@ -1,0 +1,13 @@
+{
+  "baseFontSize": 21,
+  "theme": "obsidian",
+  "cssTheme": "Atom",
+  "translucency": false,
+  "baseFontSizeAction": true,
+  "enabledCssSnippets": [
+    "contrato-ia"
+  ],
+  "accentColor": "",
+  "nativeMenus": true,
+  "showRibbon": true
+}

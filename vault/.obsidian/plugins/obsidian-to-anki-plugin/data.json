@@ -1,0 +1,109 @@
+{
+  "settings": {
+    "CUSTOM_REGEXPS": {
+      "Básico": "",
+      "Básico (digite a resposta)": "",
+      "Escrever": "",
+      "Kanji": "",
+      "ObsidianAnkiSyncModel": ""
+    },
+    "FILE_LINK_FIELDS": {
+      "Básico": "Frente",
+      "Básico (digite a resposta)": "Frente",
+      "Escrever": "Frente",
+      "Kanji": "Frente",
+      "ObsidianAnkiSyncModel": "oid"
+    },
+    "CONTEXT_FIELDS": {},
+    "FOLDER_DECKS": {
+      "000 Zettelkasten": "",
+      "100 Ensino": "",
+      "200 Anki": "",
+      "300 Reminders": "",
+      "Files": "",
+      "Recipes": "",
+      "Reference Notes": "",
+      "Templates": "",
+      "400 Faculdade": "",
+      "Excalidraw": "",
+      "Files/PowerBI - Hashtag treinamentos": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 1": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 2": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 3": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 4": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 2/Ícones": ""
+    },
+    "FOLDER_TAGS": {
+      "000 Zettelkasten": "",
+      "100 Ensino": "",
+      "200 Anki": "",
+      "300 Reminders": "",
+      "Files": "",
+      "Recipes": "",
+      "Reference Notes": "",
+      "Templates": "",
+      "400 Faculdade": "",
+      "Excalidraw": "",
+      "Files/PowerBI - Hashtag treinamentos": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 1": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 2": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 3": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 4": "",
+      "Files/PowerBI - Hashtag treinamentos/Aula 2/Ícones": ""
+    },
+    "Syntax": {
+      "Begin Note": "START",
+      "End Note": "END",
+      "Begin Inline Note": "STARTI",
+      "End Inline Note": "ENDI",
+      "Target Deck Line": "TARGET DECK",
+      "File Tags Line": "FILE TAGS",
+      "Delete Note Line": "DELETE",
+      "Frozen Fields Line": "FROZEN"
+    },
+    "Defaults": {
+      "Tag": "Obsidian_to_Anki",
+      "Deck": "Default",
+      "Scheduling Interval": 0,
+      "Add File Link": false,
+      "Add Context": false,
+      "CurlyCloze": false,
+      "CurlyCloze - Highlights to Clozes": false,
+      "ID Comments": true,
+      "Add Obsidian Tags": false
+    }
+  },
+  "Added Media": [],
+  "File Hashes": {},
+  "fields_dict": {
+    "Básico": [
+      "Frente",
+      "Verso"
+    ],
+    "Básico (digite a resposta)": [
+      "Frente",
+      "Verso"
+    ],
+    "Escrever": [
+      "Frente",
+      "Verso"
+    ],
+    "Kanji": [
+      "Frente",
+      "Significado",
+      "Onyomi",
+      "Kunyomi",
+      "pOnyomi",
+      "pKunyomi"
+    ],
+    "ObsidianAnkiSyncModel": [
+      "oid",
+      "Text",
+      "Extra",
+      "Breadcrumb",
+      "Config",
+      "Tobedefinedlater",
+      "Tobedefinedlater2"
+    ]
+  }
+}

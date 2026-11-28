@@ -1,0 +1,445 @@
+{
+	"nodes": [
+		{
+			"id": "titulo",
+			"type": "text",
+			"x": 0,
+			"y": -420,
+			"width": 1500,
+			"height": 150,
+			"text": "# 🎓 Sua faculdade de IA + Quant\nCada cartão é uma **matéria**. As setas mostram o que precisa vir antes. **Clique no link** do cartão para abrir os drops da matéria.",
+			"color": "6"
+		},
+		{
+			"id": "legenda",
+			"type": "text",
+			"x": 1560,
+			"y": -420,
+			"width": 1200,
+			"height": 150,
+			"text": "**Cores:** 🟩 cursando agora · 🟨 próxima · ⬜ trancada (falta pré-requisito)\n**Peso:** 🔴 pesada · 🟡 média · 🟢 leve  ·  **Rodízio:** Seg/Qua/Sex 🔴 · Ter/Qui 🟡 · Sáb 🟢 · Dom livre\nDetalhes e regras: [[03 Grade]] · Placar: [[02 Painel]] · Método: [[01 Método]]"
+		},
+		{
+			"id": "g0",
+			"type": "group",
+			"label": "Módulo 1 · Fundamentos",
+			"x": -20,
+			"y": -60,
+			"width": 360,
+			"height": 980
+		},
+		{
+			"id": "EST101",
+			"type": "text",
+			"x": 0,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 📊 Intuição de estatística e ML\n🔴 pesada · 📺 StatQuest (vídeos desenhados)\n→ [[F1 StatQuest]]\n✅ **Cursando agora**\n<small>código EST101</small>",
+			"color": "4"
+		},
+		{
+			"id": "COMP101",
+			"type": "text",
+			"x": 0,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### 🐍 Python para dados\n🟡 média · 📺 NumPy · pandas · gráficos\n→ [[F0 Base]]\n✅ **Cursando agora**\n<small>código COMP101</small>",
+			"color": "4"
+		},
+		{
+			"id": "MAT101",
+			"type": "text",
+			"x": 0,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### 📐 Álgebra linear e cálculo\n🟡 média · 📺 3Blue1Brown\n→ [[F0 Base]]\n⏭️ **Próxima** (depois de Python)\n<small>código MAT101</small>",
+			"color": "3"
+		},
+		{
+			"id": "QNT101",
+			"type": "text",
+			"x": 0,
+			"y": 690,
+			"width": 320,
+			"height": 190,
+			"text": "### 🎲 Probabilidade com puzzles\n🟢 leve · 📺 Jane Street · Mosteller\n→ [[Q Trilha Quant]]\n✅ **Cursando agora**\n<small>código QNT101</small>",
+			"color": "4"
+		},
+		{
+			"id": "g1",
+			"type": "group",
+			"label": "Módulo 2 · Ferramentas",
+			"x": 440,
+			"y": -60,
+			"width": 360,
+			"height": 750
+		},
+		{
+			"id": "ML201",
+			"type": "text",
+			"x": 460,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 🛠️ ML aplicado\n🔴 pesada · 📺 Géron + projetos Kaggle\n→ [[F2 Géron I + Atkin]]\n🔒 precisa de: Python para dados, Intuição de estatística e ML\n<small>código ML201</small>"
+		},
+		{
+			"id": "PRB201",
+			"type": "text",
+			"x": 460,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### 🎯 Probabilidade formal\n🟡 média · 📺 Stat 110 (Harvard)\n→ [[Q Trilha Quant]]\n🔒 precisa de: Álgebra linear e cálculo, Probabilidade com puzzles\n<small>código PRB201</small>"
+		},
+		{
+			"id": "MAT201",
+			"type": "text",
+			"x": 460,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### ⛰️ Cálculo multivariável e otimização\n🟢 leve · 📺 Khan Academy · MML\n→ [[M Cálculo multivariável e otimização]]\n🔒 precisa de: Álgebra linear e cálculo\n<small>código MAT201</small>"
+		},
+		{
+			"id": "g2",
+			"type": "group",
+			"label": "Módulo 3 · Teoria e redes",
+			"x": 900,
+			"y": -60,
+			"width": 360,
+			"height": 750
+		},
+		{
+			"id": "ML301",
+			"type": "text",
+			"x": 920,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 🧮 Teoria de ML\n🔴 pesada · 📺 Stanford CS229 (Andrew Ng)\n→ [[F3 CS229]]\n🔒 precisa de: ML aplicado, Probabilidade formal, Cálculo multivariável e otimização\n<small>código ML301</small>"
+		},
+		{
+			"id": "DL301",
+			"type": "text",
+			"x": 920,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### 🔥 Deep learning com PyTorch\n🟡 média · 📺 Géron parte II\n→ [[F4 Géron II]]\n🔒 precisa de: ML aplicado, Cálculo multivariável e otimização\n<small>código DL301</small>"
+		},
+		{
+			"id": "EST301",
+			"type": "text",
+			"x": 920,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### 📈 Estatística aplicada\n🟢 leve · 📺 ISLP (livro grátis)\n→ [[Q Trilha Quant]]\n🔒 precisa de: Probabilidade formal, ML aplicado\n<small>código EST301</small>"
+		},
+		{
+			"id": "g3",
+			"type": "group",
+			"label": "Módulo 4 · Construir do zero",
+			"x": 1360,
+			"y": -60,
+			"width": 360,
+			"height": 750
+		},
+		{
+			"id": "DL401",
+			"type": "text",
+			"x": 1380,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 🧠 Redes neurais do zero\n🔴 pesada · 📺 Karpathy · Zero to Hero\n→ [[F5 Karpathy]]\n🔒 precisa de: Deep learning com PyTorch\n<small>código DL401</small>"
+		},
+		{
+			"id": "RL401",
+			"type": "text",
+			"x": 1380,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### 🕹️ Aprendizado por reforço\n🟡 média · 📺 CS229 + ARENA\n→ [[F3 CS229]]\n🔒 precisa de: Teoria de ML\n<small>código RL401</small>"
+		},
+		{
+			"id": "QNT401",
+			"type": "text",
+			"x": 1380,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### 💼 Entrevista quant\n🟢 leve · 📺 Green Book · puzzles\n→ [[Q Trilha Quant]]\n🔒 precisa de: Probabilidade formal\n<small>código QNT401</small>"
+		},
+		{
+			"id": "g4",
+			"type": "group",
+			"label": "Módulo 5 · LLMs e escala",
+			"x": 1820,
+			"y": -60,
+			"width": 360,
+			"height": 980
+		},
+		{
+			"id": "LLM501",
+			"type": "text",
+			"x": 1840,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 🤖 Transformers e LLMs\n🔴 pesada · 📺 Papers + seu GPT\n→ [[F6 Transformers e LLMs]]\n🔒 precisa de: Redes neurais do zero\n<small>código LLM501</small>"
+		},
+		{
+			"id": "SYS501",
+			"type": "text",
+			"x": 1840,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### ⚡ Escala e sistemas\n🟡 média · 📺 GPUs · treino distribuído\n→ [[F7 Escala e sistemas]]\n🔒 precisa de: Redes neurais do zero\n<small>código SYS501</small>"
+		},
+		{
+			"id": "QNT501",
+			"type": "text",
+			"x": 1840,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### 📉 Séries temporais e processos estocásticos\n🟢 leve · 📺 Forecasting (livro grátis)\n→ [[Q2 Séries temporais e processos estocásticos]]\n🔒 precisa de: Estatística aplicada, Probabilidade formal\n<small>código QNT501</small>"
+		},
+		{
+			"id": "g5",
+			"type": "group",
+			"label": "Módulo 6 · Fronteira",
+			"x": 2280,
+			"y": -60,
+			"width": 360,
+			"height": 750
+		},
+		{
+			"id": "ALN601",
+			"type": "text",
+			"x": 2300,
+			"y": 0,
+			"width": 320,
+			"height": 190,
+			"text": "### 🔬 Alinhamento e interpretabilidade\n🔴 pesada · 📺 Papers da Anthropic · ARENA\n→ [[F8 Alinhamento e interpretabilidade]]\n🔒 precisa de: Transformers e LLMs, Aprendizado por reforço\n<small>código ALN601</small>"
+		},
+		{
+			"id": "PES601",
+			"type": "text",
+			"x": 2300,
+			"y": 230,
+			"width": 320,
+			"height": 190,
+			"text": "### 🧪 Evals e pesquisa\n🟡 média · 📺 Inspect · reproduzir papers\n→ [[F9 Evals e pesquisa]]\n🔒 precisa de: Transformers e LLMs\n<small>código PES601</small>"
+		},
+		{
+			"id": "TCC",
+			"type": "text",
+			"x": 2300,
+			"y": 460,
+			"width": 320,
+			"height": 190,
+			"text": "### 🎓 Projeto final\n🔴 pesada · 📺 nanochat ou reproduzir um paper\n→ [[00 Mapa]]\n🔒 precisa de: Transformers e LLMs, Escala e sistemas\n<small>código TCC</small>"
+		},
+		{
+			"id": "ECO501",
+			"type": "text",
+			"x": 1840,
+			"y": 690,
+			"width": 320,
+			"height": 190,
+			"text": "### 🏦 Econometria e causalidade\n🟢 leve · 📺 Econometrics with R · Facure (Python)\n→ [[E Econometria e causalidade]]\n🔒 precisa de: Estatística aplicada, Probabilidade formal\n<small>código ECO501</small>"
+		}
+	],
+	"edges": [
+		{
+			"id": "COMP101-ML201",
+			"fromNode": "COMP101",
+			"fromSide": "right",
+			"toNode": "ML201",
+			"toSide": "left"
+		},
+		{
+			"id": "EST101-ML201",
+			"fromNode": "EST101",
+			"fromSide": "right",
+			"toNode": "ML201",
+			"toSide": "left"
+		},
+		{
+			"id": "MAT101-PRB201",
+			"fromNode": "MAT101",
+			"fromSide": "right",
+			"toNode": "PRB201",
+			"toSide": "left"
+		},
+		{
+			"id": "QNT101-PRB201",
+			"fromNode": "QNT101",
+			"fromSide": "right",
+			"toNode": "PRB201",
+			"toSide": "left"
+		},
+		{
+			"id": "MAT101-MAT201",
+			"fromNode": "MAT101",
+			"fromSide": "right",
+			"toNode": "MAT201",
+			"toSide": "left"
+		},
+		{
+			"id": "ML201-ML301",
+			"fromNode": "ML201",
+			"fromSide": "right",
+			"toNode": "ML301",
+			"toSide": "left"
+		},
+		{
+			"id": "PRB201-ML301",
+			"fromNode": "PRB201",
+			"fromSide": "right",
+			"toNode": "ML301",
+			"toSide": "left"
+		},
+		{
+			"id": "MAT201-ML301",
+			"fromNode": "MAT201",
+			"fromSide": "right",
+			"toNode": "ML301",
+			"toSide": "left"
+		},
+		{
+			"id": "ML201-DL301",
+			"fromNode": "ML201",
+			"fromSide": "right",
+			"toNode": "DL301",
+			"toSide": "left"
+		},
+		{
+			"id": "MAT201-DL301",
+			"fromNode": "MAT201",
+			"fromSide": "right",
+			"toNode": "DL301",
+			"toSide": "left"
+		},
+		{
+			"id": "PRB201-EST301",
+			"fromNode": "PRB201",
+			"fromSide": "right",
+			"toNode": "EST301",
+			"toSide": "left"
+		},
+		{
+			"id": "ML201-EST301",
+			"fromNode": "ML201",
+			"fromSide": "right",
+			"toNode": "EST301",
+			"toSide": "left"
+		},
+		{
+			"id": "DL301-DL401",
+			"fromNode": "DL301",
+			"fromSide": "right",
+			"toNode": "DL401",
+			"toSide": "left"
+		},
+		{
+			"id": "ML301-RL401",
+			"fromNode": "ML301",
+			"fromSide": "right",
+			"toNode": "RL401",
+			"toSide": "left"
+		},
+		{
+			"id": "PRB201-QNT401",
+			"fromNode": "PRB201",
+			"fromSide": "right",
+			"toNode": "QNT401",
+			"toSide": "left"
+		},
+		{
+			"id": "DL401-LLM501",
+			"fromNode": "DL401",
+			"fromSide": "right",
+			"toNode": "LLM501",
+			"toSide": "left"
+		},
+		{
+			"id": "DL401-SYS501",
+			"fromNode": "DL401",
+			"fromSide": "right",
+			"toNode": "SYS501",
+			"toSide": "left"
+		},
+		{
+			"id": "EST301-QNT501",
+			"fromNode": "EST301",
+			"fromSide": "right",
+			"toNode": "QNT501",
+			"toSide": "left"
+		},
+		{
+			"id": "PRB201-QNT501",
+			"fromNode": "PRB201",
+			"fromSide": "right",
+			"toNode": "QNT501",
+			"toSide": "left"
+		},
+		{
+			"id": "LLM501-ALN601",
+			"fromNode": "LLM501",
+			"fromSide": "right",
+			"toNode": "ALN601",
+			"toSide": "left"
+		},
+		{
+			"id": "RL401-ALN601",
+			"fromNode": "RL401",
+			"fromSide": "right",
+			"toNode": "ALN601",
+			"toSide": "left"
+		},
+		{
+			"id": "LLM501-PES601",
+			"fromNode": "LLM501",
+			"fromSide": "right",
+			"toNode": "PES601",
+			"toSide": "left"
+		},
+		{
+			"id": "LLM501-TCC",
+			"fromNode": "LLM501",
+			"fromSide": "right",
+			"toNode": "TCC",
+			"toSide": "left"
+		},
+		{
+			"id": "SYS501-TCC",
+			"fromNode": "SYS501",
+			"fromSide": "right",
+			"toNode": "TCC",
+			"toSide": "left"
+		},
+		{
+			"id": "EST301-ECO501",
+			"fromNode": "EST301",
+			"fromSide": "right",
+			"toNode": "ECO501",
+			"toSide": "left"
+		},
+		{
+			"id": "PRB201-ECO501",
+			"fromNode": "PRB201",
+			"fromSide": "right",
+			"toNode": "ECO501",
+			"toSide": "left"
+		}
+	]
+}
